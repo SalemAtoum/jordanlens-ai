@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JordanLens AI - Tourism Analytics Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#071E41',
+                        teal: '#008C8C',
+                        sand: '#E8C68A',
+                        lightBg: '#F7FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; opacity: 0; transform: translateY(8px); transition: all 0.35s ease-in-out; }
+        .tab-content.active { display: block; opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-lightBg text-navy min-h-screen flex flex-col antialiased">
+
+    <nav class="bg-navy text-white shadow-lg sticky top-0 z-50 border-b border-teal/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-4 cursor-pointer group" onclick="switchTab('home')">
+                    <img src="assets/jordanlens-ai-logo.png" alt="JordanLens AI Logo" class="w-16 h-16 rounded-full object-cover border-2 border-teal shadow-lg group-hover:scale-105 transition-transform duration-200" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
+                    <div id="logo-fallback" class="hidden w-16 h-16 rounded-full bg-teal items-center justify-center font-bold text-white shadow-md text-xl">🇯🇴</div>
+                    <span class="font-bold text-xl tracking-wide group-hover:text-teal transition-colors duration-200">
+                        JordanLens <span class="text-sand">AI</span>
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex space-x-1">
+                    <button onclick="switchTab('home')" id="btn-home" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-teal text-white shadow-md transition-all duration-200">Home</button>
+                    <button onclick="switchTab('dashboard')" id="btn-dashboard" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-all duration-200">Dashboard</button>
+                    <button onclick="switchTab('places')" id="btn-places" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-all duration-200">Places Insights</button>
+                    <button onclick="switchTab('absa')" id="btn-absa" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-all duration-200">ABSA Insights</button>
+                    <button onclick="switchTab('chatbot')" id="btn-chatbot" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-all duration-200">Guided Chatbot</button>
+                    <button onclick="switchTab('methodology')" id="btn-methodology" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-all duration-200">Methodology</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <div id="home" class="tab-content active space-y-12">
+            <div class="text-center bg-white rounded-3xl p-8 md:p-16 shadow-sm border border-gray-100 flex flex-col items-center max-w-4xl mx-auto mt-4 transform hover:-translate-y-1 transition-all duration-300 hover:shadow-md">
+                <span class="bg-teal/10 text-teal px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 animate-pulse">Advanced NLP Tourism Analytics</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-navy leading-tight mb-6">
+                    Understanding Tourist Experiences <br>
+                    <span class="text-teal">Through NLP & AI</span>
+                </h1>
+                <p class="text-gray-500 text-base max-w-2xl mb-8 leading-relaxed font-light">
+                    A research prototype that explores tourist review sentiment and tourism-related aspects across six destinations in Jordan using a fine-tuned DistilBERT experiment and a keyword-plus-VADER ABSA pipeline.
+                </p>
+                <button onclick="switchTab('dashboard')" class="bg-teal hover:bg-teal/90 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-teal/20 transition-all transform hover:-translate-y-0.5 duration-200">
+                    Explore Dashboard →
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1.5 hover:shadow-md transition-all duration-300">
+                    <div class="text-3xl mb-4">📊</div>
+                    <h3 class="font-bold text-lg mb-2 text-navy">Sentiment Analysis</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Advanced text classification categorizing tourist feedback into positive, negative, and neutral categories.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1.5 hover:shadow-md transition-all duration-300">
+                    <div class="text-3xl mb-4">🧠</div>
+                    <h3 class="font-bold text-lg mb-2 text-navy">DistilBERT Model</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">A DistilBERT model fine-tuned on the project dataset to classify review sentiment into three labels.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1.5 hover:shadow-md transition-all duration-300">
+                    <div class="text-3xl mb-4">🔍</div>
+                    <h3 class="font-bold text-lg mb-2 text-navy">ABSA Insights</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Keyword-based aspect detection combined with VADER sentiment scoring for tourism-related review sentences.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1.5 hover:shadow-md transition-all duration-300">
+                    <div class="text-3xl mb-4">📈</div>
+                    <h3 class="font-bold text-lg mb-2 text-navy">Tourism Analytics</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Actionable summary structures translating complex NLP predictions into decision-ready business indicators.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboard" class="tab-content space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h2 class="text-2xl font-bold text-navy">📊 Dataset Analytics Dashboard</h2>
+                <span id="backend-status" class="text-xs font-semibold px-3 py-1 bg-gray-100 text-gray-500 rounded-full border">Checking Backend Connection...</span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 border-l-4 border-navy flex items-center justify-between hover:shadow-md transition-all">
+                    <div>
+                        <p class="text-sm font-medium text-gray-400 tracking-wider">TOTAL REVIEWS</p>
+                        <p id="stat-total-reviews" class="text-3xl font-bold text-navy mt-1">995</p>
+                    </div>
+                    <div class="text-2xl bg-gray-50 p-3 rounded-xl">📝</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 border-l-4 border-teal flex items-center justify-between hover:shadow-md transition-all">
+                    <div>
+                        <p class="text-sm font-medium text-gray-400 tracking-wider">PLACES ANALYZED</p>
+                        <p id="stat-places" class="text-3xl font-bold text-navy mt-1">6</p>
+                    </div>
+                    <div class="text-2xl bg-gray-50 p-3 rounded-xl">📍</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 border-l-4 border-sand flex items-center justify-between hover:shadow-md transition-all">
+                    <div>
+                        <p class="text-sm font-medium text-gray-400 tracking-wider">SAVED TEST-SET ACCURACY</p>
+                        <p id="stat-accuracy" class="text-3xl font-bold text-navy mt-1">87.9%</p>
+                    </div>
+                    <div class="text-2xl bg-gray-50 p-3 rounded-xl">🎯</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 border-l-4 border-green-500 flex items-center justify-between hover:shadow-md transition-all">
+                    <div>
+                        <p class="text-sm font-medium text-gray-400 tracking-wider">MAIN SENTIMENT</p>
+                        <p id="stat-sentiment" class="text-3xl font-bold text-green-600 mt-1">Positive</p>
+                    </div>
+                    <div class="text-2xl bg-gray-50 p-3 rounded-xl">😊</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
+                    <h3 class="font-bold text-lg mb-1 text-navy">Sentiment Distribution</h3>
+                    <p class="text-xs text-gray-400 mb-6">Label proportions in the current processed dataset</p>
+                    <div class="flex-grow relative h-60 w-full max-w-xs mx-auto">
+                        <canvas id="sentimentDoughnutChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-lg mb-1 text-navy">Reviews Distributed by Location</h3>
+                    <p class="text-xs text-gray-400 mb-4">Review counts in the current processed dataset across six destinations</p>
+                    <div class="h-64 bg-gray-50 rounded-xl flex flex-col justify-between p-4">
+                        <div class="flex items-center space-x-4"><span class="w-24 text-xs font-semibold text-gray-600">Jerash</span><div class="flex-grow bg-gray-200 h-2.5 rounded-full"><div class="bg-teal h-full w-[100%] rounded-full"></div></div><span class="text-xs font-bold text-navy">248</span></div>
+                        <div class="flex items-center space-x-4"><span class="w-24 text-xs font-semibold text-gray-600">Wadi Rum</span><div class="flex-grow bg-gray-200 h-2.5 rounded-full"><div class="bg-teal h-full w-[61%] rounded-full"></div></div><span class="text-xs font-bold text-navy">151</span></div>
+                        <div class="flex items-center space-x-4"><span class="w-24 text-xs font-semibold text-gray-600">Aqaba</span><div class="flex-grow bg-gray-200 h-2.5 rounded-full"><div class="bg-teal h-full w-[61%] rounded-full"></div></div><span class="text-xs font-bold text-navy">151</span></div>
+                        <div class="flex items-center space-x-4"><span class="w-24 text-xs font-semibold text-gray-600">Dead Sea</span><div class="flex-grow bg-gray-200 h-2.5 rounded-full"><div class="bg-teal h-full w-[60%] rounded-full"></div></div><span class="text-xs font-bold text-navy">150</span></div>
+                        <div class="flex items-center space-x-4"><span class="w-24 text-xs font-semibold text-gray-600">Petra</span><div class="flex-grow bg-gray-200 h-2.5 rounded-full"><div class="bg-teal h-full w-[60%] rounded-full"></div></div><span class="text-xs font-bold text-navy">149</span></div>
+                        <div class="flex items-center space-x-4"><span class="w-24 text-xs font-semibold text-gray-600">Amman</span><div class="flex-grow bg-gray-200 h-2.5 rounded-full"><div class="bg-teal h-full w-[59%] rounded-full"></div></div><span class="text-xs font-bold text-navy">146</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-lg mb-1 text-navy">📈 Reviews Timeline Trend</h3>
+                    <p class="text-xs text-gray-400 mb-6">Year distribution recorded in the current processed dataset</p>
+                    <div class="h-64 w-full relative">
+                        <canvas id="reviewsYearLineChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-lg mb-1 text-navy">🎯 Actual vs Predicted Sentiment</h3>
+                    <p class="text-xs text-gray-400 mb-6">Saved held-out labels compared with exported DistilBERT predictions</p>
+                    <div class="h-64 w-full relative">
+                        <canvas id="actualPredictedBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="places" class="tab-content space-y-6">
+            <h2 class="text-2xl font-bold text-navy">📍 Regional Sentiment Distributions</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-md transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-lg font-bold text-navy">Petra</h3>
+                            <span class="bg-green-100 text-green-800 text-[11px] font-semibold px-2.5 py-1 rounded-full">61.1% Positive</span>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4 leading-relaxed">149 review records. Rating-derived labels: 61.1% positive, 30.9% negative, and 8.1% neutral.</p>
+                    </div>
+                    <button onclick="switchTab('chatbot')" class="w-full bg-gray-50 hover:bg-teal hover:text-white border border-gray-200 text-navy text-sm font-medium py-2 rounded-xl transition-all">Query in Chatbot</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-md transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-lg font-bold text-navy">Wadi Rum</h3>
+                            <span class="bg-green-100 text-green-800 text-[11px] font-semibold px-2.5 py-1 rounded-full">98.0% Positive</span>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4 leading-relaxed">151 review records. Rating-derived labels: 98.0% positive, 0.0% negative, and 2.0% neutral.</p>
+                    </div>
+                    <button onclick="switchTab('chatbot')" class="w-full bg-gray-50 hover:bg-teal hover:text-white border border-gray-200 text-navy text-sm font-medium py-2 rounded-xl transition-all">Query in Chatbot</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-md transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-lg font-bold text-navy">Dead Sea</h3>
+                            <span class="bg-green-100 text-green-800 text-[11px] font-semibold px-2.5 py-1 rounded-full">86.7% Positive</span>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4 leading-relaxed">150 review records. Rating-derived labels: 86.7% positive, 4.0% negative, and 9.3% neutral.</p>
+                    </div>
+                    <button onclick="switchTab('chatbot')" class="w-full bg-gray-50 hover:bg-teal hover:text-white border border-gray-200 text-navy text-sm font-medium py-2 rounded-xl transition-all">Query in Chatbot</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-md transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-lg font-bold text-navy">Aqaba</h3>
+                            <span class="bg-yellow-100 text-yellow-800 text-[11px] font-semibold px-2.5 py-1 rounded-full">61.6% Positive</span>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4 leading-relaxed">151 review records. Rating-derived labels: 61.6% positive, 17.2% negative, and 21.2% neutral.</p>
+                    </div>
+                    <button onclick="switchTab('chatbot')" class="w-full bg-gray-50 hover:bg-teal hover:text-white border border-gray-200 text-navy text-sm font-medium py-2 rounded-xl transition-all">Query in Chatbot</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-md transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-lg font-bold text-navy">Jerash</h3>
+                            <span class="bg-green-100 text-green-800 text-[11px] font-semibold px-2.5 py-1 rounded-full">96.8% Positive</span>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4 leading-relaxed">248 review records. Rating-derived labels: 96.8% positive, 0.8% negative, and 2.4% neutral.</p>
+                    </div>
+                    <button onclick="switchTab('chatbot')" class="w-full bg-gray-50 hover:bg-teal hover:text-white border border-gray-200 text-navy text-sm font-medium py-2 rounded-xl transition-all">Query in Chatbot</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-md transition-all duration-300">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-lg font-bold text-navy">Amman</h3>
+                            <span class="bg-green-100 text-green-800 text-[11px] font-semibold px-2.5 py-1 rounded-full">93.2% Positive</span>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4 leading-relaxed">146 review records. Rating-derived labels: 93.2% positive, 0.7% negative, and 6.2% neutral.</p>
+                    </div>
+                    <button onclick="switchTab('chatbot')" class="w-full bg-gray-50 hover:bg-teal hover:text-white border border-gray-200 text-navy text-sm font-medium py-2 rounded-xl transition-all">Query in Chatbot</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="absa" class="tab-content space-y-6">
+            <h2 class="text-2xl font-bold text-navy">🔍 Aspect-Based Sentiment Analysis (Rule-Based Results)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-center"><span class="font-bold text-navy text-sm">Attractions</span><span class="bg-green-100 text-green-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">Highly Mentioned</span></div>
+                    <div class="flex justify-between text-[11px] text-gray-400"><span>Pos: 57.5%</span><span>Neg: 21.2%</span><span>Neu: 21.2%</span></div>
+                    <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="bg-green-500 h-full w-[57.5%]"></div></div>
+                    <p class="text-xs text-gray-400 leading-relaxed">1,173 sentence-aspect matches. Sentiment labels: 57.5% positive, 21.2% negative, and 21.2% neutral.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-center"><span class="font-bold text-navy text-sm">Hospitality</span><span class="bg-green-100 text-green-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">Highly Positive</span></div>
+                    <div class="flex justify-between text-[11px] text-gray-400"><span>Pos: 73.8%</span><span>Neg: 7.7%</span><span>Neu: 18.5%</span></div>
+                    <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="bg-green-500 h-full w-[73.8%]"></div></div>
+                    <p class="text-xs text-gray-400 leading-relaxed">363 sentence-aspect matches. Sentiment labels: 73.8% positive, 7.7% negative, and 18.5% neutral.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-center"><span class="font-bold text-navy text-sm">Food & Dining</span><span class="bg-green-100 text-green-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">Strong Trend</span></div>
+                    <div class="flex justify-between text-[11px] text-gray-400"><span>Pos: 70.5%</span><span>Neg: 13.7%</span><span>Neu: 15.8%</span></div>
+                    <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="bg-teal h-full w-[70.5%]"></div></div>
+                    <p class="text-xs text-gray-400 leading-relaxed">146 sentence-aspect matches. Sentiment labels: 70.5% positive, 13.7% negative, and 15.8% neutral.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-center"><span class="font-bold text-navy text-sm">Transportation</span><span class="bg-yellow-100 text-yellow-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">Moderate</span></div>
+                    <div class="flex justify-between text-[11px] text-gray-400"><span>Pos: 61.8%</span><span>Neg: 13.2%</span><span>Neu: 25.0%</span></div>
+                    <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="bg-yellow-500 h-full w-[61.8%]"></div></div>
+                    <p class="text-xs text-gray-400 leading-relaxed">144 sentence-aspect matches. Sentiment labels: 61.8% positive, 13.2% negative, and 25.0% neutral.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-center"><span class="font-bold text-navy text-sm">Prices & Cost</span><span class="bg-yellow-100 text-yellow-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">Mixed</span></div>
+                    <div class="flex justify-between text-[11px] text-gray-400"><span>Pos: 43.9%</span><span>Neg: 24.5%</span><span>Neu: 31.6%</span></div>
+                    <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="bg-yellow-500 h-full w-[43.9%]"></div></div>
+                    <p class="text-xs text-gray-400 leading-relaxed">98 sentence-aspect matches. Sentiment labels: 43.9% positive, 24.5% negative, and 31.6% neutral.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-center"><span class="font-bold text-navy text-sm">Crowds & Density</span><span class="bg-yellow-100 text-yellow-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">Mixed</span></div>
+                    <div class="flex justify-between text-[11px] text-gray-400"><span>Pos: 44.8%</span><span>Neg: 31.0%</span><span>Neu: 24.1%</span></div>
+                    <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="bg-yellow-500 h-full w-[44.8%]"></div></div>
+                    <p class="text-xs text-gray-400 leading-relaxed">58 sentence-aspect matches. Sentiment labels: 44.8% positive, 31.0% negative, and 24.1% neutral.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-center"><span class="font-bold text-navy text-sm">Safety</span><span class="bg-green-100 text-green-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">Positive</span></div>
+                    <div class="flex justify-between text-[11px] text-gray-400"><span>Pos: 71.8%</span><span>Neg: 23.1%</span><span>Neu: 5.1%</span></div>
+                    <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="bg-teal h-full w-[71.8%]"></div></div>
+                    <p class="text-xs text-gray-400 leading-relaxed">39 sentence-aspect matches. Sentiment labels: 71.8% positive, 23.1% negative, and 5.1% neutral.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-3 hover:shadow-md transition-all">
+                    <div class="flex justify-between items-center"><span class="font-bold text-navy text-sm">Cleanliness</span><span class="bg-green-100 text-green-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">Exceptional</span></div>
+                    <div class="flex justify-between text-[11px] text-gray-400"><span>Pos: 81.8%</span><span>Neg: 12.1%</span><span>Neu: 6.1%</span></div>
+                    <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden"><div class="bg-green-500 h-full w-[81.8%]"></div></div>
+                    <p class="text-xs text-gray-400 leading-relaxed">33 sentence-aspect matches. Sentiment labels: 81.8% positive, 12.1% negative, and 6.1% neutral.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="chatbot" class="tab-content space-y-6 max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold text-navy text-center">🤖 Ask JordanLens Guided Chatbot</h2>
+            <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden flex flex-col h-[560px]">
+                <div class="bg-navy p-4 text-white flex items-center space-x-3 border-b border-teal/20">
+                    <div class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse"></div>
+                    <span class="font-bold text-sm tracking-wide">JordanLens AI Knowledge Assistant</span>
+                </div>
+                <div class="flex-grow p-6 overflow-y-auto space-y-4 bg-gray-50" id="chat-box">
+                    <div class="flex items-start space-x-2">
+                        <div class="bg-teal text-white p-3 rounded-2xl text-sm max-w-xs shadow-sm">Hello! Select a place to explore tourist insights.</div>
+                    </div>
+                </div>
+                <div class="p-4 bg-white border-t border-gray-100 space-y-3">
+                    <div id="place-selectors" class="flex flex-wrap gap-2 justify-center">
+                        <button onclick="selectPlaceChat('Petra')" class="bg-gray-100 hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Petra</button>
+                        <button onclick="selectPlaceChat('Wadi Rum')" class="bg-gray-100 hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Wadi Rum</button>
+                        <button onclick="selectPlaceChat('Dead Sea')" class="bg-gray-100 hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Dead Sea</button>
+                        <button onclick="selectPlaceChat('Aqaba')" class="bg-gray-100 hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Aqaba</button>
+                        <button onclick="selectPlaceChat('Jerash')" class="bg-gray-100 hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Jerash</button>
+                        <button onclick="selectPlaceChat('Amman')" class="bg-gray-100 hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Amman</button>
+                    </div>
+                    
+                    <div id="question-selectors" class="hidden flex flex-wrap gap-2 justify-center border-t pt-3 border-dashed border-gray-200">
+                        <button onclick="askQuestionChat(1)" class="bg-teal/10 text-teal hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">1. What do tourists like most? (Positive Reviews)</button>
+                        <button onclick="askQuestionChat(2)" class="bg-teal/10 text-teal hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">2. What are the main complaints? (Negative Reviews)</button>
+                        <button onclick="askQuestionChat(3)" class="bg-teal/10 text-teal hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">3. What is the overall sentiment ratio?</button>
+                        <button onclick="askQuestionChat(4)" class="bg-teal/10 text-teal hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">4. What do reviews say about Hospitality? (ABSA)</button>
+                        <button onclick="askQuestionChat(5)" class="bg-teal/10 text-teal hover:bg-teal hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium transition-all">5. What are common concerns about Prices? (ABSA)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="methodology" class="tab-content space-y-8 max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-navy text-center">⚙️ Project Pipeline & Methodology</h2>
+            <div class="relative flex flex-col md:flex-row justify-between items-center gap-4 md:gap-2 bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <div class="bg-gray-50 p-4 rounded-xl text-center w-full md:w-40 border hover:-translate-y-1 transition-all"><div class="text-xl mb-1">📅</div><h4 class="font-bold text-sm text-navy">Review Dataset</h4><p class="text-xs text-gray-400 mt-1">Collected Review Records</p></div>
+                <div class="text-gray-300 hidden md:block">➔</div>
+                <div class="bg-gray-50 p-4 rounded-xl text-center w-full md:w-40 border hover:-translate-y-1 transition-all"><div class="text-xl mb-1">🧹</div><h4 class="font-bold text-sm text-navy">Preprocessing</h4><p class="text-xs text-gray-400 mt-1">Tokenization & Cleaning</p></div>
+                <div class="text-gray-300 hidden md:block">➔</div>
+                <div class="bg-gray-50 p-4 rounded-xl text-center w-full md:w-40 border hover:-translate-y-1 transition-all"><div class="text-xl mb-1">🤖</div><h4 class="font-bold text-sm text-navy">DistilBERT Model</h4><p class="text-xs text-gray-400 mt-1">Sentiment Classification</p></div>
+                <div class="text-gray-300 hidden md:block">➔</div>
+                <div class="bg-gray-50 p-4 rounded-xl text-center w-full md:w-40 border hover:-translate-y-1 transition-all"><div class="text-xl mb-1">📊</div><h4 class="font-bold text-sm text-navy">ABSA Engine</h4><p class="text-xs text-gray-400 mt-1">Aspect Matching</p></div>
+                <div class="text-gray-300 hidden md:block">➔</div>
+                <div class="bg-teal text-white p-4 rounded-xl text-center w-full md:w-40 shadow-md hover:-translate-y-1 transition-all"><div class="text-xl mb-1">✨</div><h4 class="font-bold text-sm">Dashboard UI</h4><p class="text-teal-100 text-xs mt-1">Actionable Insights</p></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-6 text-center text-sm text-gray-400">
+        &copy; 2026 JordanLens AI - Academic NLP Project. All rights reserved.
+    </footer>
+
+    <script>
+        let selectedPlace = "";
+        let doughnutChartInstance = null;
+        let lineChartInstance = null;
+        let actualPredictedChartInstance = null;
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-teal', 'text-white', 'shadow-md');
+                btn.classList.add('text-gray-300', 'hover:bg-gray-800');
+            });
+            document.getElementById('btn-' + tabId).classList.add('bg-teal', 'text-white', 'shadow-md');
+            document.getElementById('btn-' + tabId).classList.remove('text-gray-300', 'hover:bg-gray-800');
+
+            if (tabId === 'dashboard') {
+                fetch('/api/dashboard')
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            document.getElementById('stat-total-reviews').innerText = data.total_reviews;
+                            document.getElementById('stat-places').innerText = data.places_count;
+                            document.getElementById('stat-accuracy').innerText = data.accuracy;
+                            document.getElementById('stat-sentiment').innerText = data.main_sentiment;
+                            
+                            const statusBadge = document.getElementById('backend-status');
+                            statusBadge.innerText = "✓ Connected to Local Flask API";
+                            statusBadge.className = "text-xs font-semibold px-3 py-1 bg-green-100 text-green-700 rounded-full border border-green-200";
+                            
+                            initSentimentChart([data.sentiment_dist.positive, data.sentiment_dist.negative, data.sentiment_dist.neutral]);
+                        }
+                    })
+                    .catch(err => {
+                        console.log("Backend offline, running static safe fallback mode.");
+                        const statusBadge = document.getElementById('backend-status');
+                        statusBadge.innerText = "• Local Demo Mode (Backend Offline)";
+                        statusBadge.className = "text-xs font-semibold px-3 py-1 bg-amber-100 text-amber-700 rounded-full border border-amber-200";
+                        initSentimentChart([84.2, 8.1, 7.6]);
+                    });
+
+                setTimeout(() => {
+                    initReviewsYearChart();
+                    initActualPredictedChart();
+                }, 80);
+            }
+        }
+
+        function initSentimentChart(chartData) {
+            if (doughnutChartInstance) {
+                doughnutChartInstance.data.datasets[0].data = chartData;
+                doughnutChartInstance.update();
+                return;
+            }
+            const ctx = document.getElementById('sentimentDoughnutChart').getContext('2d');
+            doughnutChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Positive', 'Negative', 'Neutral'],
+                    datasets: [{
+                        data: chartData,
+                        backgroundColor: ['#008C8C', '#F87171', '#D1D5DB'],
+                        borderWidth: 3,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter', size: 12 } } }
+                    },
+                    cutout: '72%'
+                }
+            });
+        }
+
+        function initReviewsYearChart() {
+            if (lineChartInstance) return;
+            const ctx = document.getElementById('reviewsYearLineChart').getContext('2d');
+            lineChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2015-17', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+                    datasets: [{
+                        data: [61, 31, 57, 33, 22, 121, 226, 155, 237, 52],
+                        borderColor: '#008C8C',
+                        backgroundColor: 'rgba(0, 140, 140, 0.06)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#071E41',
+                        pointBorderColor: '#FFFFFF',
+                        pointBorderWidth: 2,
+                        fill: true,
+                        tension: 0.35
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+        }
+
+        function initActualPredictedChart() {
+            if (actualPredictedChartInstance) return;
+            const ctx = document.getElementById('actualPredictedBarChart').getContext('2d');
+            actualPredictedChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Positive', 'Negative', 'Neutral'],
+                    datasets: [
+                        { label: 'Actual', data: [168, 16, 15], backgroundColor: '#071E41', borderRadius: 6 },
+                        { label: 'Predicted', data: [176, 20, 3], backgroundColor: '#008C8C', borderRadius: 6 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } } }
+            });
+        }
+
+        function appendChatMessage(message, sender = 'assistant') {
+            const chatBox = document.getElementById('chat-box');
+            const row = document.createElement('div');
+            const bubble = document.createElement('div');
+            const isUser = sender === 'user';
+            row.className = isUser ? 'flex items-start justify-end' : 'flex items-start space-x-2';
+            bubble.className = isUser
+                ? 'bg-navy text-white p-3 rounded-2xl text-sm max-w-xs shadow-sm'
+                : 'bg-teal text-white p-3 rounded-2xl text-sm max-w-xs shadow-sm';
+            bubble.textContent = String(message ?? '');
+            bubble.style.whiteSpace = 'pre-wrap';
+            row.appendChild(bubble);
+            chatBox.appendChild(row);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function selectPlaceChat(place) {
+            selectedPlace = place;
+            appendChatMessage(`I want to check analytics for: ${place}`, 'user');
+            setTimeout(() => {
+                appendChatMessage(`Great choice! For ${place}, select one of the available questions to explore saved dataset insights:`, 'assistant');
+                document.getElementById('question-selectors').classList.remove('hidden');
+            }, 250);
+        }
+
+        // Responses are read from the saved research CSV files by the local Flask API.
+        function askQuestionChat(qType) {
+            if (!selectedPlace) {
+                appendChatMessage('Please choose a destination first.', 'assistant');
+                return;
+            }
+
+            const questionText = {
+                1: 'What do tourists like most?',
+                2: 'What are the main complaints?',
+                3: 'What is the overall sentiment ratio?',
+                4: 'What do reviews say about Hospitality?',
+                5: 'What are common concerns about Prices?'
+            }[qType] || 'Show the selected tourism insight.';
+
+            appendChatMessage(questionText, 'user');
+            fetch(`/api/chatbot?place=${encodeURIComponent(selectedPlace)}&q_type=${encodeURIComponent(qType)}`)
+                .then(async (response) => {
+                    const data = await response.json();
+                    if (!response.ok || data.status !== 'success') {
+                        throw new Error(data.message || 'The local API could not answer this question.');
+                    }
+                    appendChatMessage(data.answer, 'assistant');
+                })
+                .catch((error) => {
+                    console.error('Chatbot API request failed:', error);
+                    appendChatMessage('The local data API is unavailable. Start the Flask application and try again.', 'assistant');
+                });
+        }
+    </script>
+</body>
+</html>

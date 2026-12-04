@@ -1,0 +1,11 @@
+-r requirements.txt
+numpy>=1.26,<3.0
+scikit-learn>=1.4
+# Install a PyTorch build appropriate for your CPU/GPU from https://pytorch.org/get-started/locally/
+torch>=2.0
+transformers>=4.40
+datasets>=2.18
+accelerate>=0.28
+evaluate>=0.4
+nltk>=3.8
+vaderSentiment>=3.3
